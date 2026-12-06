@@ -1,7 +1,6 @@
-const API_URL = "http://localhost:3000/api";
-
+const API_URL = "/api";
 const API = {
-  async request(endpoint, options = {}) {
+   async request(endpoint, options = {}) {
     const response = await fetch(`${API_URL}${endpoint}`, {
       headers: {
         "Content-Type": "application/json",

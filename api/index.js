@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 
 const express = require('express');
@@ -18,6 +19,14 @@ app.use(express.urlencoded({ extended: true }));
 const frontendPath = path.join(process.cwd(), 'src', 'app');
 
 app.use(express.static(frontendPath));
+
+// Configuração da API
+app.get('/api/config', (req, res) => {
+    res.json({
+        success: true,
+        apiUrl: '/api'
+    });
+});
 
 // Estado da API e da base de dados
 app.get('/api/status', async (req, res) => {
